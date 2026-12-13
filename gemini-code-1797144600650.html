@@ -1,0 +1,3520 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Báo Cáo Đơn Hàng Sản Xuất - 20261212-3443</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 20px 25px -5px rgba(15, 23, 42, 0.12), 0 8px 10px -6px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-history-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-history-toggle:hover {
+      background: var(--surface-subtle);
+      border-color: #94a3b8;
+    }
+
+    .badge-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 16px 96px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 820px) {
+      .container {
+        padding: 24px 24px 104px;
+      }
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 820px) {
+      .card {
+        padding: 22px;
+        margin-bottom: 20px;
+      }
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Form Controls */
+    .field {
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .sub-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .req {
+      color: var(--danger);
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .textarea {
+      min-height: 86px;
+      resize: vertical;
+    }
+
+    .sub-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Order Reference Card (View-only preview on form, with optional quick edit) */
+    .order-ref-card {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+    }
+
+    .order-ref-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .order-ref-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #1e40af;
+    }
+
+    .order-ref-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 12px;
+      font-size: 12.5px;
+      color: #1e293b;
+    }
+
+    .order-ref-item span {
+      color: var(--text-muted);
+      font-size: 11.5px;
+      display: block;
+    }
+
+    .order-ref-item strong {
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .order-ref-edit {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #93c5fd;
+      display: none;
+    }
+
+    .order-ref-edit.open {
+      display: block;
+    }
+
+    .order-ref-edit .input {
+      min-height: 38px;
+      padding: 7px 10px;
+      font-size: 13px;
+    }
+
+    /* Searchable Drop-Down List Component */
+    .combo-wrap {
+      position: relative;
+    }
+
+    .combo-input {
+      padding-right: 64px;
+      cursor: pointer;
+    }
+
+    .combo-input:focus {
+      cursor: text;
+    }
+
+    .combo-controls {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .combo-clear {
+      width: 24px;
+      height: 24px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .combo-clear.visible {
+      display: inline-flex;
+    }
+
+    .combo-clear:hover {
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .combo-toggle {
+      width: 28px;
+      height: 28px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease;
+    }
+
+    .combo-wrap.open .combo-toggle {
+      transform: rotate(180deg);
+      color: var(--primary);
+    }
+
+    .dropdown-list {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 4px);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-lg);
+      z-index: 26;
+      max-height: 245px;
+      overflow-y: auto;
+      display: none;
+    }
+
+    .combo-wrap.open .dropdown-list {
+      display: block;
+    }
+
+    .dropdown-meta {
+      padding: 6px 12px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+    }
+
+    .dropdown-item {
+      padding: 9px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+
+    .dropdown-item:last-child {
+      border-bottom: none;
+    }
+
+    .dropdown-item:hover,
+    .dropdown-item.selected {
+      background: var(--primary-soft);
+    }
+
+    .dropdown-item.selected strong {
+      color: var(--primary);
+    }
+
+    .dropdown-item-main {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .dropdown-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .dropdown-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .dropdown-add-new {
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-subtle);
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .dropdown-add-new:hover {
+      background: var(--primary-soft);
+    }
+
+    /* Customer Selector */
+    .customer-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr) auto;
+      gap: 8px;
+    }
+
+    .cust-btn {
+      min-height: 40px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .cust-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .cust-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-rand-cust {
+      min-height: 40px;
+      padding: 0 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-rand-cust:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Order & Delivery Date Box */
+    .date-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .date-counter-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+
+    .counter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .counter-pill.info {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .counter-pill.ok {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .counter-pill.warn {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .counter-pill.late {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    /* Chips & Quick Buttons */
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip:hover {
+      background: #e2e8f0;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* Quantity & Unit Row */
+    .qty-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 10px;
+    }
+
+    .quick-num-btn {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .quick-num-btn:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Time & Shift */
+    .time-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .time-input-wrap {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-now {
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-now:hover {
+      background: #e2e8f0;
+    }
+
+    .duration-banner {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+
+    /* Status Selector */
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 560px) {
+      .status-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .status-opt {
+      min-height: 42px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+
+    .status-opt.active[data-val="Hoàn thành"] {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .status-opt.active[data-val="Đang chạy"] {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .status-opt.active[data-val="Tạm dừng"] {
+      background: var(--warning-soft);
+      border-color: var(--warning);
+      color: var(--warning);
+    }
+
+    .status-opt.active[data-val="Lỗi kỹ thuật"] {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* Materials */
+    .material-extra {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    /* Machine Cards */
+    .machine-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 560px) {
+      .machine-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .machine-btn {
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      text-align: left;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all 0.15s;
+    }
+
+    .machine-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Technical Specs Panel inside Checklist Card */
+    .tech-specs-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .tech-specs-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tech-specs-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Checklist Table/List */
+    .checklist-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .check-row {
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .check-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .check-info-title {
+      font-weight: 600;
+      font-size: 13.5px;
+    }
+
+    .check-info-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .tri-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      min-width: 230px;
+    }
+
+    .tri-btn {
+      min-height: 36px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .tri-btn.active[data-state="Đạt"] {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .tri-btn.active[data-state="Lỗi"] {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .tri-btn.active[data-state="K.dùng"] {
+      background: #475569;
+      border-color: #475569;
+      color: #fff;
+    }
+
+    .btn-all-pass {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid #a7f3d0;
+      background: var(--success-soft);
+      color: var(--success);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-all-pass:hover {
+      background: #d1fae5;
+    }
+
+    /* Rules & Regulations Card */
+    .rules-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .rules-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: #1e293b;
+      font-size: 13px;
+    }
+
+    .rules-list li strong {
+      color: #0f172a;
+    }
+
+    .rule-confirm-box {
+      margin-top: 14px;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .rule-confirm-box input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .rule-confirm-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    /* Sticky Bottom Action Bar */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 28;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+    }
+
+    .bottom-bar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      min-height: 46px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      min-height: 46px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-subtle);
+    }
+
+    /* Slide-over History Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 40;
+      display: none;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: 620px;
+      background: var(--surface);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.22s ease;
+      box-shadow: var(--shadow-lg);
+      font-family: inherit;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .drawer-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .drawer-tools {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--text);
+      border-color: var(--text);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* Summary Box in Drawer */
+    .sum-panel {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      padding: 12px 14px;
+    }
+
+    .sum-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .sum-panel-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .sum-total-line {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sum-table-wrap {
+      overflow-x: auto;
+    }
+
+    .sum-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      background: var(--surface);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .sum-table th, .sum-table td {
+      padding: 7px 9px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sum-table th {
+      background: var(--surface-subtle);
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .sum-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .history-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      background: var(--surface);
+    }
+
+    .history-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .history-order {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .history-report-id {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .status-dot-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #64748b;
+    }
+    .dot.done { background: #10b981; }
+    .dot.run { background: #3b82f6; }
+    .dot.pause { background: #f59e0b; }
+    .dot.err { background: #ef4444; }
+
+    .history-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .history-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-xs {
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn-xs:hover {
+      background: var(--surface-subtle);
+    }
+
+    .btn-xs.danger {
+      color: var(--danger);
+    }
+
+    /* Modal Preview & Rules Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 560px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+    }
+
+    .summary-box {
+      width: 100%;
+      min-height: 315px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+
+    .modal-footer {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 68px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 80;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">BC</div>
+        <div>
+          <h1 class="brand-title">Báo Cáo Đơn Hàng Sản Xuất</h1>
+          <p class="brand-sub">© 2026 Do Nguyen 20261212-3443 • Hôm nay: <span id="headerTodayText"></span></p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="btn-history-toggle" id="openRulesBtn">
+          <span>Quy định báo cáo</span>
+        </button>
+        <button type="button" class="btn-history-toggle" id="openHistoryBtn">
+          <span>Lịch sử</span>
+          <span class="badge-count" id="historyCountBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Form -->
+  <main class="container">
+    <form id="reportForm" novalidate>
+      <div class="grid-2">
+        <!-- Cột 1: Thông tin đơn hàng & Nhân sự -->
+        <div>
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title"><span class="step-num">1</span> Đơn hàng, Sản phẩm & Khách hàng</h2>
+              <button type="button" class="btn-xs" id="randomAllOrderInfoBtn" title="Chọn ngẫu nhiên 1 đơn hàng để xem thông tin">Ngẫu nhiên đơn</button>
+            </div>
+
+            <!-- Mã đơn hàng (Searchable Drop-Down List) -->
+            <div class="field">
+              <div class="label-row">
+                <label for="orderCode">Mã đơn hàng <span class="req">*</span></label>
+                <span style="font-size:12px;color:var(--text-muted)">Gõ số tắt (VD: 9495, 1001) hoặc tên SP</span>
+              </div>
+              <div class="combo-wrap" id="orderCombo">
+                <input type="text" id="orderCode" class="input combo-input" placeholder="-- Chọn hoặc gõ tìm mã đơn hàng --" autocomplete="off" required />
+                <div class="combo-controls">
+                  <button type="button" class="combo-clear" id="clearOrderBtn" title="Xóa chọn">×</button>
+                  <button type="button" class="combo-toggle" id="toggleOrderBtn" title="Mở danh sách">
+                    <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 8 10 12 14 8"></polyline></svg>
+                  </button>
+                </div>
+                <div class="dropdown-list" id="orderDropdown"></div>
+              </div>
+            </div>
+
+            <!-- Mã sản phẩm (Searchable Drop-Down List) -->
+            <div class="field">
+              <div class="label-row">
+                <label for="productCode">Sản phẩm <span class="req">*</span></label>
+                <span style="font-size:12px;color:var(--text-muted)">Chọn từ 24 mã sản phẩm hoặc nhập mới</span>
+              </div>
+              <div class="combo-wrap" id="productCombo">
+                <input type="text" id="productCode" class="input combo-input" placeholder="-- Chọn hoặc gõ tìm mã sản phẩm (VD: RMT0092) --" autocomplete="off" required />
+                <div class="combo-controls">
+                  <button type="button" class="combo-clear" id="clearProductBtn" title="Xóa chọn">×</button>
+                  <button type="button" class="combo-toggle" id="toggleProductBtn" title="Mở danh sách">
+                    <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 8 10 12 14 8"></polyline></svg>
+                  </button>
+                </div>
+                <div class="dropdown-list" id="productDropdown"></div>
+              </div>
+            </div>
+
+            <!-- Khách hàng (Puma, Nike, M&S - tự động ngẫu nhiên) -->
+            <div class="field">
+              <div class="label-row">
+                <label>Khách hàng (Tự động ngẫu nhiên)</label>
+              </div>
+              <div class="customer-row" id="customerGroup">
+                <button type="button" class="cust-btn" data-cust="Puma">Puma</button>
+                <button type="button" class="cust-btn" data-cust="Nike">Nike</button>
+                <button type="button" class="cust-btn" data-cust="M&S">M&S</button>
+                <button type="button" class="btn-rand-cust" id="randomCustBtn" title="Chọn ngẫu nhiên khách hàng">Ngẫu nhiên</button>
+              </div>
+            </div>
+
+            <!-- Chi tiết đơn hàng (Chỉ hiển thị tham chiếu trên form khi chọn đơn, không đưa vào bảng xuất) -->
+            <div class="field">
+              <div class="order-ref-card">
+                <div class="order-ref-header">
+                  <span class="order-ref-title">Mô tả chi tiết đơn hàng (Tham chiếu khi chạy hàng)</span>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="btn-xs" id="randomOrderDetailBtn">Đổi ngẫu nhiên</button>
+                    <button type="button" class="btn-xs" id="toggleEditDetailBtn">Sửa mô tả</button>
+                  </div>
+                </div>
+                <div class="order-ref-grid" id="orderDetailPreview"></div>
+                <div class="order-ref-edit" id="orderDetailEditBox">
+                  <div class="sub-grid-2" style="margin-bottom:8px;">
+                    <div>
+                      <div class="label-row"><span class="sub-label">Số PO / Lệnh SX</span></div>
+                      <input type="text" id="poNumber" class="input" placeholder="VD: PO-88412" />
+                    </div>
+                    <div>
+                      <div class="label-row"><span class="sub-label">SL đặt hàng (PO)</span></div>
+                      <input type="text" id="orderTargetQty" class="input" placeholder="VD: 5.000 tờ" />
+                    </div>
+                  </div>
+                  <div class="sub-grid-2">
+                    <div>
+                      <div class="label-row"><span class="sub-label">Khổ giấy / Kích thước</span></div>
+                      <input type="text" id="paperSize" class="input" placeholder="VD: 65 x 86 cm (45x90mm)" />
+                    </div>
+                    <div>
+                      <div class="label-row"><span class="sub-label">Quy cách in & Thành phẩm</span></div>
+                      <input type="text" id="printSpec" class="input" placeholder="VD: In 4 màu CMYK + Cán mờ" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ngày đặt hàng & Ngày giao hàng ngẫu nhiên + Bộ đếm ngày -->
+            <div class="field">
+              <div class="label-row">
+                <label>Ngày đặt & Ngày giao (Ngẫu nhiên)</label>
+                <button type="button" class="btn-xs" id="randomDatesBtn">Đổi ngày ngẫu nhiên</button>
+              </div>
+              <div class="date-grid">
+                <div>
+                  <div class="label-row"><label for="orderDate" style="font-size:12px;color:var(--text-muted)">Ngày đặt hàng</label></div>
+                  <input type="date" id="orderDate" class="input" />
+                </div>
+                <div>
+                  <div class="label-row"><label for="deliveryDate" style="font-size:12px;color:var(--text-muted)">Ngày giao hàng</label></div>
+                  <input type="date" id="deliveryDate" class="input" />
+                </div>
+              </div>
+              <div class="date-counter-box" id="dateCounterBox"></div>
+            </div>
+
+            <!-- Vị trí / Bộ phận thực hiện -->
+            <div class="field">
+              <div class="label-row">
+                <label>Vị trí / Bộ phận thực hiện <span class="req">*</span></label>
+              </div>
+              <div class="chip-group" id="locationChips">
+                <button type="button" class="chip" data-loc="P Thiết kế">P Thiết kế</button>
+                <button type="button" class="chip" data-loc="Phòng kẽm">Phòng kẽm</button>
+                <button type="button" class="chip active" data-loc="Bộ phận in offset">Bộ phận in offset</button>
+                <button type="button" class="chip" data-loc="Digital">Digital</button>
+                <button type="button" class="chip" data-loc="Xỏ giây">Xỏ giây</button>
+                <button type="button" class="chip" data-loc="Bế">Bế</button>
+                <button type="button" class="chip" data-loc="Đóng số nhảy">Đóng số nhảy</button>
+              </div>
+              <div style="margin-top:8px;">
+                <input type="text" id="customLocation" class="input" placeholder="Vị trí / Công đoạn khác (nếu có)..." />
+              </div>
+            </div>
+
+            <!-- Người vận hành / Báo cáo (Searchable Drop-Down List) -->
+            <div class="field">
+              <div class="label-row">
+                <label for="operatorInput">Người vận hành / Báo cáo <span class="req">*</span></label>
+                <span style="font-size:12px;color:var(--text-muted)">Chọn danh sách hoặc gõ mã NV (VD: R2343)</span>
+              </div>
+              <div class="combo-wrap" id="operatorCombo">
+                <input type="text" id="operatorInput" class="input combo-input" placeholder="-- Chọn hoặc gõ tìm nhân viên --" autocomplete="off" required />
+                <div class="combo-controls">
+                  <button type="button" class="combo-clear" id="clearOpBtn" title="Xóa chọn">×</button>
+                  <button type="button" class="combo-toggle" id="toggleOpBtn" title="Mở danh sách">
+                    <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 8 10 12 14 8"></polyline></svg>
+                  </button>
+                </div>
+                <div class="dropdown-list" id="operatorDropdown"></div>
+              </div>
+            </div>
+
+            <!-- Trạng thái đơn hàng -->
+            <div class="field">
+              <div class="label-row">
+                <label>Trạng thái đơn hàng</label>
+              </div>
+              <div class="status-grid" id="statusGrid">
+                <button type="button" class="status-opt active" data-val="Hoàn thành">Hoàn thành</button>
+                <button type="button" class="status-opt" data-val="Đang chạy">Đang chạy</button>
+                <button type="button" class="status-opt" data-val="Tạm dừng">Tạm dừng</button>
+                <button type="button" class="status-opt" data-val="Lỗi kỹ thuật">Lỗi kỹ thuật</button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Cột 2: Sản lượng, Vật tư & Thông số kỹ thuật / Checklist -->
+        <div>
+          <!-- Sản lượng & Thời gian -->
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title"><span class="step-num">2</span> Sản lượng & Thời gian</h2>
+            </div>
+
+            <div class="field">
+              <div class="label-row">
+                <label for="quantityInput">Số lượng hoàn thành & Đơn vị <span class="req">*</span></label>
+              </div>
+              <div class="qty-row">
+                <input type="number" id="quantityInput" class="input" inputmode="numeric" min="0" placeholder="0" required />
+                <select id="unitSelect" class="select">
+                  <option value="Tờ">Tờ</option>
+                  <option value="Bản kẽm">Bản kẽm</option>
+                  <option value="Hộp">Hộp</option>
+                  <option value="Cuộn">Cuộn</option>
+                  <option value="Ram">Ram</option>
+                  <option value="Sản phẩm">Sản phẩm</option>
+                </select>
+              </div>
+              <div class="chip-group">
+                <button type="button" class="quick-num-btn" data-add="10">+10</button>
+                <button type="button" class="quick-num-btn" data-add="50">+50</button>
+                <button type="button" class="quick-num-btn" data-add="100">+100</button>
+                <button type="button" class="quick-num-btn" data-add="500">+500</button>
+                <button type="button" class="quick-num-btn" data-add="1000">+1000</button>
+              </div>
+            </div>
+
+            <!-- Ca làm việc -->
+            <div class="field">
+              <div class="label-row">
+                <label>Ca làm việc</label>
+              </div>
+              <div class="chip-group" id="shiftGroup">
+                <button type="button" class="chip active" data-shift="Ca 1 (06:00 - 14:00)">Ca 1</button>
+                <button type="button" class="chip" data-shift="Ca 2 (14:00 - 22:00)">Ca 2</button>
+                <button type="button" class="chip" data-shift="Ca 3 (22:00 - 06:00)">Ca 3</button>
+                <button type="button" class="chip" data-shift="Ca Hành chính">Hành chính</button>
+                <button type="button" class="chip" data-shift="Tăng ca">Tăng ca</button>
+              </div>
+            </div>
+
+            <!-- Giờ bắt đầu & Kết thúc -->
+            <div class="field">
+              <div class="time-grid">
+                <div>
+                  <div class="label-row"><label for="startTime">Giờ bắt đầu</label></div>
+                  <div class="time-input-wrap">
+                    <input type="time" id="startTime" class="input" />
+                    <button type="button" class="btn-now" data-target="startTime">Hiện tại</button>
+                  </div>
+                </div>
+                <div>
+                  <div class="label-row"><label for="endTime">Giờ kết thúc</label></div>
+                  <div class="time-input-wrap">
+                    <input type="time" id="endTime" class="input" />
+                    <button type="button" class="btn-now" data-target="endTime">Hiện tại</button>
+                  </div>
+                </div>
+              </div>
+              <div class="duration-banner">
+                <span style="color:var(--text-muted)">Tổng thời gian hoàn thành:</span>
+                <strong id="durationDisplay">Chưa chọn đủ giờ</strong>
+              </div>
+            </div>
+          </section>
+
+          <!-- Vật tư -->
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title"><span class="step-num">3</span> Vật tư sử dụng</h2>
+            </div>
+
+            <div class="field">
+              <label>Chọn nhanh loại vật tư (có thể chọn nhiều)</label>
+              <div class="chip-group" id="materialChips">
+                <button type="button" class="chip" data-mat="Couche 300">Couche 300</button>
+                <button type="button" class="chip" data-mat="Couche 250">Couche 250</button>
+                <button type="button" class="chip" data-mat="Fo 100">Fo 100</button>
+              </div>
+              <div class="material-extra">
+                <input type="text" id="customMaterial" class="input" placeholder="Vật tư khác (nếu có)..." />
+                <input type="text" id="materialQty" class="input" placeholder="Định mức / Lượng hao (VD: 520 tờ)" />
+              </div>
+            </div>
+          </section>
+
+          <!-- Máy móc, Thông số kỹ thuật & Checklist -->
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title"><span class="step-num">4</span> Máy móc, Thông số kỹ thuật & Checklist</h2>
+              <button type="button" class="btn-all-pass" id="allPassBtn">Đạt tất cả</button>
+            </div>
+
+            <div class="field">
+              <label>Chọn thiết bị vận hành</label>
+              <div class="machine-grid" id="machineGrid">
+                <button type="button" class="machine-btn active" data-machine="EMCE Trendsetter 400 V MCU X">
+                  <span>EMCE Trendsetter 400 V MCU X</span>
+                </button>
+                <button type="button" class="machine-btn" data-machine="TPD1100-C">
+                  <span>TPD1100-C</span>
+                </button>
+                <button type="button" class="machine-btn" data-machine="EMCE Trendsetter 400 V SCU X">
+                  <span>EMCE Trendsetter 400 V SCU X</span>
+                </button>
+                <button type="button" class="machine-btn" data-machine="EL85T">
+                  <span>EL85T</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Thông số kỹ thuật vận hành (Ngẫu nhiên sẵn để sửa sau) -->
+            <div class="tech-specs-box">
+              <div class="tech-specs-header">
+                <span class="tech-specs-title">Thông số kỹ thuật vận hành (Ngẫu nhiên - Sửa sau)</span>
+                <button type="button" class="btn-xs" id="randomTechSpecsBtn">Ngẫu nhiên thông số</button>
+              </div>
+              <div class="sub-grid-2" style="margin-bottom:8px;">
+                <div>
+                  <div class="label-row"><span class="sub-label">Tốc độ máy</span></div>
+                  <input type="text" id="specSpeed" class="input" placeholder="VD: 8.500 tờ/giờ" />
+                </div>
+                <div>
+                  <div class="label-row"><span class="sub-label">Nhiệt độ sấy / Laser</span></div>
+                  <input type="text" id="specTemp" class="input" placeholder="VD: 68°C (Laser 92%)" />
+                </div>
+              </div>
+              <div class="sub-grid-2">
+                <div>
+                  <div class="label-row"><span class="sub-label">Áp lực lô / kẽm</span></div>
+                  <input type="text" id="specPressure" class="input" placeholder="VD: 2.4 bar" />
+                </div>
+                <div>
+                  <div class="label-row"><span class="sub-label">Độ phân giải / Tram</span></div>
+                  <input type="text" id="specResolution" class="input" placeholder="VD: 2400 dpi / 175 lpi" />
+                </div>
+              </div>
+            </div>
+
+            <div class="checklist-list" id="checklistContainer"></div>
+
+            <!-- Ghi chú / Mô tả lỗi (Ngẫu nhiên sẵn để sửa sau) -->
+            <div class="field" style="margin-top:14px;">
+              <div class="label-row">
+                <label for="notesInput">Ghi chú vận hành / Chi tiết sự cố <span id="noteReqMark" class="req" style="display:none;">* (Bắt buộc)</span></label>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" class="btn-xs" id="randomNoteBtn">Gợi ý ngẫu nhiên</button>
+                  <button type="button" class="btn-xs" id="clearNoteBtn">Xóa</button>
+                </div>
+              </div>
+              <textarea id="notesInput" class="textarea" placeholder="Nhập thông số thực tế hoặc ghi chú bàn giao ca..."></textarea>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Mục 5: Quy định & Quy tắc làm báo cáo -->
+      <section class="rules-card" id="rulesSection">
+        <div class="card-header" style="margin-bottom:12px;padding-bottom:10px;">
+          <h2 class="card-title"><span class="step-num">5</span> Quy định & Quy tắc làm báo cáo sản xuất</h2>
+          <span style="font-size:12px;color:var(--text-muted);font-weight:600;">Bắt buộc tuân thủ</span>
+        </div>
+        <ol class="rules-list">
+          <li><strong>Thời điểm lập báo cáo:</strong> Hoàn thành báo cáo ngay sau khi kết thúc mỗi đơn hàng hoặc chậm nhất <strong>15 phút trước khi giao ca</strong>.</li>
+          <li><strong>Định danh & Đối chiếu:</strong> Chọn đúng cặp <strong>Mã đơn hàng – Mã sản phẩm – Khách hàng</strong>, đối chiếu mô tả chi tiết đơn và đúng <strong>Vị trí / Bộ phận</strong> thực hiện.</li>
+          <li><strong>Số lượng & Hao phí:</strong> Nhập chính xác sản lượng thành phẩm đạt chuẩn; tách rõ <strong>Số lượng</strong> và <strong>Đơn vị tính</strong> (Tờ, Bản kẽm, Hộp, Cuộn, Ram, Sản phẩm).</li>
+          <li><strong>Báo cáo sự cố / Lỗi kỹ thuật:</strong> Khi trạng thái đơn hàng là <em>Tạm dừng / Lỗi kỹ thuật</em> hoặc có hạng mục checklist đánh dấu <em>Lỗi</em>, <strong>bắt buộc ghi rõ nguyên nhân và hướng xử lý</strong> vào mục Ghi chú.</li>
+          <li><strong>Bàn giao & Lưu trữ:</strong> Sau khi lưu báo cáo, sao chép bản tóm tắt gửi ngay vào nhóm <strong>Zalo / Telegram điều độ xưởng</strong> để bộ phận kế tiếp tiếp nhận kịp thời.</li>
+        </ol>
+        <label class="rule-confirm-box" for="ruleConfirmCheck">
+          <input type="checkbox" id="ruleConfirmCheck" checked />
+          <span class="rule-confirm-text">Tôi xác nhận số liệu sản lượng, thông số kỹ thuật và tình trạng thiết bị báo cáo là chính xác theo đúng quy định xưởng.</span>
+        </label>
+      </section>
+
+      <p class="footer-note">© 2026 Do Nguyen 20261212-3443 • Dữ liệu lưu trực tiếp trên thiết bị</p>
+    </form>
+  </main>
+
+  <!-- Sticky Bottom Actions -->
+  <div class="bottom-bar">
+    <div class="bottom-bar-inner">
+      <button type="button" class="btn-secondary" id="resetBtn">Làm mới</button>
+      <button type="button" class="btn-secondary" id="previewBtn">Xem tóm tắt</button>
+      <button type="button" class="btn-primary" id="saveBtn">Lưu & Xuất báo cáo</button>
+    </div>
+  </div>
+
+  <!-- Slide-over History Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="historyDrawer" aria-label="Lịch sử báo cáo">
+    <div class="drawer-header">
+      <h2 class="drawer-title">Lịch sử báo cáo (<span id="drawerCount">0</span>)</h2>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn-xs" id="exportAllHtmlBtn">Tải tất cả (.html)</button>
+        <button type="button" class="btn-xs" id="closeHistoryBtn">Đóng</button>
+      </div>
+    </div>
+
+    <div class="drawer-tools">
+      <input type="text" id="historySearch" class="input" style="min-height:38px;" placeholder="Tìm mã ID, đơn hàng, sản phẩm, vị trí..." />
+      <div class="filter-pills" id="statusFilterGroup">
+        <button type="button" class="filter-pill active" data-filter="Tất cả">Tất cả</button>
+        <button type="button" class="filter-pill" data-filter="Hoàn thành">Hoàn thành</button>
+        <button type="button" class="filter-pill" data-filter="Đang chạy">Đang chạy</button>
+        <button type="button" class="filter-pill" data-filter="Tạm dừng">Tạm dừng</button>
+        <button type="button" class="filter-pill" data-filter="Lỗi kỹ thuật">Lỗi kỹ thuật</button>
+      </div>
+    </div>
+
+    <div class="drawer-body" id="historyList"></div>
+  </aside>
+
+  <!-- Preview & Copy Modal -->
+  <div class="modal-backdrop" id="previewModal">
+    <div class="modal">
+      <div class="modal-header">
+        <strong style="font-size:15px;">Nội dung báo cáo nhanh</strong>
+        <button type="button" class="btn-xs" id="closeModalBtn">Đóng</button>
+      </div>
+      <div class="modal-body">
+        <textarea id="summaryOutput" class="summary-box" readonly></textarea>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-xs" id="downloadSingleBtn">Tải file báo cáo (.html)</button>
+        <button type="button" class="btn-primary" style="min-height:38px;padding:0 16px;flex:none;" id="copySummaryBtn">Sao chép gửi Zalo / Telegram</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rules Modal (Mở nhanh từ Header) -->
+  <div class="modal-backdrop" id="rulesModal">
+    <div class="modal">
+      <div class="modal-header">
+        <strong style="font-size:15px;">Quy định & Quy tắc làm báo cáo sản xuất</strong>
+        <button type="button" class="btn-xs" id="closeRulesModalBtn">Đóng</button>
+      </div>
+      <div class="modal-body">
+        <ol class="rules-list" style="gap:10px;">
+          <li><strong>Thời điểm lập báo cáo:</strong> Hoàn thành báo cáo ngay sau khi kết thúc mỗi đơn hàng hoặc chậm nhất <strong>15 phút trước khi giao ca</strong>.</li>
+          <li><strong>Định danh & Đối chiếu:</strong> Chọn đúng cặp <strong>Mã đơn hàng – Mã sản phẩm – Khách hàng</strong>, đối chiếu mô tả chi tiết đơn và đúng <strong>Vị trí / Bộ phận</strong> thực hiện.</li>
+          <li><strong>Số lượng & Hao phí:</strong> Nhập chính xác sản lượng thành phẩm đạt chuẩn; tách rõ <strong>Số lượng</strong> và <strong>Đơn vị tính</strong> (Tờ, Bản kẽm, Hộp, Cuộn, Ram, Sản phẩm).</li>
+          <li><strong>Báo cáo sự cố / Lỗi kỹ thuật:</strong> Khi trạng thái đơn hàng là <em>Tạm dừng / Lỗi kỹ thuật</em> hoặc có hạng mục checklist đánh dấu <em>Lỗi</em>, <strong>bắt buộc ghi rõ nguyên nhân và hướng xử lý</strong> vào mục Ghi chú.</li>
+          <li><strong>Bàn giao & Lưu trữ:</strong> Sau khi lưu báo cáo, sao chép bản tóm tắt gửi ngay vào nhóm <strong>Zalo / Telegram điều độ xưởng</strong> để bộ phận kế tiếp tiếp nhận kịp thời.</li>
+        </ol>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-primary" style="min-height:38px;padding:0 18px;flex:none;" id="acceptRulesModalBtn">Đã hiểu quy định</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'prod_reports_20261212_3443';
+    const CUSTOMERS = ['Puma', 'Nike', 'M&S'];
+
+    const REPORT_RULES = [
+      'Hoàn thành báo cáo ngay khi xong đơn hoặc chậm nhất 15 phút trước khi giao ca.',
+      'Đối chiếu chính xác Mã đơn hàng – Sản phẩm – Khách hàng và đúng Vị trí / Bộ phận thực hiện.',
+      'Nhập trung thực số lượng thành phẩm đạt chuẩn, tách đúng đơn vị tính và lượng hao phí vật tư.',
+      'Bắt buộc ghi rõ nguyên nhân và hướng khắc phục khi có hạng mục Lỗi hoặc đơn hàng Tạm dừng / Lỗi kỹ thuật.',
+      'Sao chép bản tóm tắt gửi ngay lên nhóm Zalo / Telegram điều độ để bàn giao cho công đoạn kế tiếp.'
+    ];
+
+    const SAMPLE_PAPER_SIZES = [
+      '65 x 86 cm (Tem 45 x 90 mm)',
+      '54 x 79 cm (Hangtag 50 x 100 mm)',
+      '60 x 84 cm (Nhãn RFID 40 x 80 mm)',
+      '72 x 102 cm (Bìa hộp 180 x 240 mm)',
+      '43 x 65 cm (Tem mã vạch 35 x 70 mm)'
+    ];
+
+    const SAMPLE_PRINT_SPECS = [
+      'In Offset 4 màu CMYK + Cán mờ 2 mặt',
+      'In 2 màu Pantone + Phủ UV định hình + Bế khuôn',
+      'In 4 màu + Ép kim bạc + Mã hóa chip RFID',
+      'In Digital 4 màu + Đóng số nhảy + Xỏ dây cotton',
+      'Xuất kẽm CTP 175 lpi + In 5 màu (CMYK + Spot)'
+    ];
+
+    const SAMPLE_TECH_SPECS = [
+      { speed: '8.500 tờ/giờ', temp: '68°C (Đèn sấy IR 75%)', pressure: '2.4 bar', resolution: '2400 dpi / 175 lpi' },
+      { speed: '10.200 tờ/giờ', temp: '72°C (Lô sấy ổn định)', pressure: '2.6 bar', resolution: '2540 dpi / 200 lpi' },
+      { speed: '32 bản/giờ', temp: '24°C (Đầu ghi Laser 92%)', pressure: '2.1 bar', resolution: '2400 dpi / AM Screen' },
+      { speed: '6.800 nhịp/giờ', temp: '65°C (Sấy khô nhanh)', pressure: '2.8 bar', resolution: '1200 dpi / 150 lpi' },
+      { speed: '9.000 tờ/giờ', temp: '70°C (Dàn lạnh 18°C)', pressure: '2.3 bar', resolution: '2400 dpi / 175 lpi' }
+    ];
+
+    const SAMPLE_NOTES = [
+      'Đã đối chiếu bài mẫu ký duyệt, màu sắc và tram đạt chuẩn. Bàn giao ca sau tiếp tục chạy phần còn lại.',
+      'Kiểm tra test chip RFID 100% đầu lô đạt tín hiệu tốt, không lệch bế. Đã xếp pallet dán nhãn đầy đủ.',
+      'Chạy ổn định suốt ca, đã vệ sinh lô cao su và kiểm tra độ ẩm giấy trước khi lên bài.',
+      'Đã căn chỉnh lại tay kê đầu bài, độ chồng màu chuẩn xác. Lưu mẫu kiểm tra QC cuối ca.',
+      'Hoàn tất xuất kẽm và kiểm tra tram 50% đạt chuẩn, đã chuyển giao bộ phận in offset.'
+    ];
+
+    // Ngày hiện tại
+    function getTodayDateOnly() {
+      const now = new Date();
+      return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    }
+
+    function toISODate(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function parseISODate(str) {
+      if (!str || !/^\d{4}-\d{2}-\d{2}$/.test(str)) return null;
+      const [y, m, d] = str.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function formatVNDate(isoStr) {
+      const d = parseISODate(isoStr);
+      if (!d) return '--/--/----';
+      return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+    }
+
+    function addDays(baseDate, offset) {
+      const copy = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate());
+      copy.setDate(copy.getDate() + offset);
+      return copy;
+    }
+
+    function diffDays(fromDate, toDate) {
+      const msPerDay = 24 * 60 * 60 * 1000;
+      return Math.round((toDate - fromDate) / msPerDay);
+    }
+
+    function pickRandomFrom(arr, exclude = '') {
+      const pool = exclude ? arr.filter(x => x !== exclude) : arr;
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    // Cập nhật thẻ xem trước mô tả chi tiết đơn hàng trên Form
+    function renderOrderDetailPreview() {
+      const poNumber = document.getElementById('poNumber').value.trim() || '—';
+      const orderTargetQty = document.getElementById('orderTargetQty').value.trim() || '—';
+      const paperSize = document.getElementById('paperSize').value.trim() || '—';
+      const printSpec = document.getElementById('printSpec').value.trim() || '—';
+
+      document.getElementById('orderDetailPreview').innerHTML = `
+        <div class="order-ref-item"><span>Số PO / Lệnh SX</span><strong>${poNumber}</strong></div>
+        <div class="order-ref-item"><span>SL đặt hàng (PO)</span><strong>${orderTargetQty}</strong></div>
+        <div class="order-ref-item"><span>Khổ giấy / Kích thước</span><strong>${paperSize}</strong></div>
+        <div class="order-ref-item"><span>Quy cách in & Thành phẩm</span><strong>${printSpec}</strong></div>
+      `;
+    }
+
+    // Sinh ngẫu nhiên Chi tiết đơn hàng (chỉ hiển thị tham chiếu trên form)
+    function generateRandomOrderDetails() {
+      const poNum = `PO-${Math.floor(100000 + Math.random() * 900000)}`;
+      const targetNums = ['2.000 tờ', '3.500 tờ', '5.000 tờ', '8.000 tờ', '10.000 sản phẩm', '15.000 tem'];
+      return {
+        poNumber: poNum,
+        orderTargetQty: pickRandomFrom(targetNums),
+        paperSize: pickRandomFrom(SAMPLE_PAPER_SIZES),
+        printSpec: pickRandomFrom(SAMPLE_PRINT_SPECS)
+      };
+    }
+
+    function applyRandomOrderDetails(notify = false) {
+      const d = generateRandomOrderDetails();
+      document.getElementById('poNumber').value = d.poNumber;
+      document.getElementById('orderTargetQty').value = d.orderTargetQty;
+      document.getElementById('paperSize').value = d.paperSize;
+      document.getElementById('printSpec').value = d.printSpec;
+      renderOrderDetailPreview();
+      if (notify) showToast(`Đã đổi mô tả chi tiết đơn (${d.poNumber})`);
+    }
+
+    // Sinh ngẫu nhiên Thông số kỹ thuật
+    function generateRandomTechSpecs() {
+      return { ...pickRandomFrom(SAMPLE_TECH_SPECS) };
+    }
+
+    function applyRandomTechSpecs(notify = false) {
+      const s = generateRandomTechSpecs();
+      document.getElementById('specSpeed').value = s.speed;
+      document.getElementById('specTemp').value = s.temp;
+      document.getElementById('specPressure').value = s.pressure;
+      document.getElementById('specResolution').value = s.resolution;
+      if (notify) showToast('Đã cập nhật thông số kỹ thuật ngẫu nhiên');
+    }
+
+    function applyRandomNote(notify = false) {
+      const cur = document.getElementById('notesInput').value.trim();
+      document.getElementById('notesInput').value = pickRandomFrom(SAMPLE_NOTES, cur);
+      if (notify) showToast('Đã điền ghi chú mẫu ngẫu nhiên');
+    }
+
+    // Sinh ngẫu nhiên Ngày đặt hàng & Ngày giao hàng quanh mốc hiện tại
+    function generateRandomOrderDates() {
+      const today = getTodayDateOnly();
+      const daysAgo = Math.floor(Math.random() * 10) + 1;
+      const orderD = addDays(today, -daysAgo);
+      const leadDays = Math.floor(Math.random() * 12) + 3;
+      const deliveryD = addDays(orderD, leadDays);
+      return {
+        orderDate: toISODate(orderD),
+        deliveryDate: toISODate(deliveryD)
+      };
+    }
+
+    // Tính số đếm ngày từ Ngày đặt & Ngày giao tới hiện tại
+    function getDateMetrics(orderDateStr, deliveryDateStr) {
+      const today = getTodayDateOnly();
+      const orderD = parseISODate(orderDateStr);
+      const deliveryD = parseISODate(deliveryDateStr);
+
+      let elapsedDays = null;
+      let elapsedLabel = 'Chưa chọn ngày đặt';
+      if (orderD) {
+        elapsedDays = diffDays(orderD, today);
+        if (elapsedDays > 0) elapsedLabel = `Đã đặt ${elapsedDays} ngày`;
+        else if (elapsedDays === 0) elapsedLabel = 'Đặt hôm nay (0 ngày)';
+        else elapsedLabel = `Đặt sau ${Math.abs(elapsedDays)} ngày`;
+      }
+
+      let remainingDays = null;
+      let deliveryLabel = 'Chưa chọn ngày giao';
+      let deliveryTone = 'info';
+      if (deliveryD) {
+        remainingDays = diffDays(today, deliveryD);
+        if (remainingDays > 2) {
+          deliveryLabel = `Còn ${remainingDays} ngày tới hạn giao`;
+          deliveryTone = 'ok';
+        } else if (remainingDays > 0) {
+          deliveryLabel = `Sắp giao (còn ${remainingDays} ngày)`;
+          deliveryTone = 'warn';
+        } else if (remainingDays === 0) {
+          deliveryLabel = 'Đến hạn giao hôm nay (0 ngày)';
+          deliveryTone = 'warn';
+        } else {
+          deliveryLabel = `Quá hạn giao ${Math.abs(remainingDays)} ngày`;
+          deliveryTone = 'late';
+        }
+      }
+
+      return { elapsedDays, elapsedLabel, remainingDays, deliveryLabel, deliveryTone };
+    }
+
+    function pickRandomCustomer(exclude = '') {
+      return pickRandomFrom(CUSTOMERS, exclude);
+    }
+
+    // Danh sách 24 sản phẩm kèm ID đơn hàng và Khách hàng ngẫu nhiên
+    const PRODUCT_ORDER_CATALOG = [
+      { orderCode: 'ORD-20261212-1001', productCode: 'RMT0092', customer: 'Puma' },
+      { orderCode: 'ORD-20261212-1002', productCode: 'JSIN34969RFID-H', customer: 'Nike' },
+      { orderCode: 'ORD-20261212-1003', productCode: 'WKT137660', customer: 'M&S' },
+      { orderCode: 'ORD-20261212-1004', productCode: 'TKT132719', customer: 'Nike' },
+      { orderCode: 'ORD-20261212-1005', productCode: 'SCMU60000RFID', customer: 'Puma' },
+      { orderCode: 'ORD-20261212-1006', productCode: 'WNMU38001RFID', customer: 'M&S' },
+      { orderCode: 'ORD-20261212-1007', productCode: 'JSIN34802RFID-SL', customer: 'Puma' },
+      { orderCode: 'ORD-20261212-1008', productCode: 'WKT123085-MEX-RFID', customer: 'Nike' },
+      { orderCode: 'ORD-20261212-1009', productCode: 'GEMU36163RFID', customer: 'M&S' },
+      { orderCode: 'ORD-20261212-1010', productCode: 'RMT0091', customer: 'Nike' },
+      { orderCode: 'ORD-20261212-1011', productCode: 'WNMU38004RFID', customer: 'Puma' },
+      { orderCode: 'ORD-20261212-1012', productCode: 'WNMU38003RFID', customer: 'M&S' },
+      { orderCode: 'ORD-20261212-1013', productCode: 'JSMU35013RFID', customer: 'Nike' },
+      { orderCode: 'ORD-20261212-1014', productCode: 'TTMU41423RFID', customer: 'Puma' },
+      { orderCode: 'ORD-20261212-1015', productCode: 'WNB38002RFID', customer: 'M&S' },
+      { orderCode: 'ORD-20261212-1016', productCode: 'JSMU35007RFID', customer: 'Puma' },
+      { orderCode: 'ORD-20261212-1017', productCode: 'JSMU34801RFID-S1', customer: 'Nike' },
+      { orderCode: 'ORD-20261212-1018', productCode: 'SCMU60001RFID', customer: 'M&S' },
+      { orderCode: 'ORD-20261212-1019', productCode: 'JSIN34926RFID-E1', customer: 'Nike' },
+      { orderCode: 'ORD-20261212-1020', productCode: 'JSIN34926RFID-G1', customer: 'Puma' },
+      { orderCode: 'ORD-20261212-1021', productCode: 'JSIN34926RFID-G2', customer: 'M&S' },
+      { orderCode: 'ORD-20261212-1022', productCode: 'JSIN34926RFID-E2', customer: 'Puma' },
+      { orderCode: 'ORD-20261212-1023', productCode: 'WNB38005RFID', customer: 'Nike' },
+      { orderCode: 'ORD-20261212-1024', productCode: 'SFSW65035RFID-H', customer: 'M&S' }
+    ];
+
+    const EXTRA_ORDERS = [
+      'ORD-20261212-9495',
+      'ORD-20261212-4605'
+    ];
+
+    const DEFAULT_OPERATORS = [
+      'R2343 - Do Nguyen',
+      'R1234 - Bao Linh'
+    ];
+
+    const CHECKLIST_ITEMS = [
+      { id: 'speed', title: 'Tốc độ vận hành', desc: 'Nhịp máy / Vòng tua ổn định theo định mức' },
+      { id: 'temp', title: 'Nhiệt độ & Sấy / Laser', desc: 'Nhiệt độ đầu ghi, lô sấy, dàn lạnh đạt chuẩn' },
+      { id: 'material', title: 'Vật tư & Nạp phôi', desc: 'Giấy / bản kẽm phẳng, không kẹt, đúng định lượng' },
+      { id: 'quality', title: 'Chất lượng đầu ra', desc: 'Độ nét, tram, màu sắc và kích thước đạt chuẩn' }
+    ];
+
+    let state = {
+      customer: pickRandomCustomer(),
+      locations: ['Bộ phận in offset'],
+      orderStatus: 'Hoàn thành',
+      shift: 'Ca 1 (06:00 - 14:00)',
+      materials: ['Couche 300'],
+      machines: ['EMCE Trendsetter 400 V MCU X'],
+      checks: {
+        speed: 'Đạt',
+        temp: 'Đạt',
+        material: 'Đạt',
+        quality: 'Đạt'
+      },
+      filterStatus: 'Tất cả',
+      searchQuery: ''
+    };
+
+    let lastPreviewReport = null;
+
+    // Sinh mã ID báo cáo duy nhất (R-YYYYMMDD-XXXXXX)
+    function generateReportId() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let rand = '';
+      for (let i = 0; i < 6; i++) {
+        rand += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return `R-${y}${m}${d}-${rand}`;
+    }
+
+    // Helpers
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function getReports() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        let migrated = false;
+        const normalized = raw.map(r => {
+          if (!r.reportId) {
+            r.reportId = r._uid ? `R-${String(r._uid).toUpperCase().slice(0, 8)}` : generateReportId();
+            migrated = true;
+          }
+          if (!r.customer) {
+            const found = PRODUCT_ORDER_CATALOG.find(c => c.orderCode === r.orderCode || c.productCode === r.productCode);
+            r.customer = found ? found.customer : pickRandomCustomer();
+            migrated = true;
+          }
+          if (!r.orderDate || !r.deliveryDate) {
+            const randDates = generateRandomOrderDates();
+            if (!r.orderDate) r.orderDate = randDates.orderDate;
+            if (!r.deliveryDate) r.deliveryDate = randDates.deliveryDate;
+            migrated = true;
+          }
+          if (!r.location) {
+            r.location = 'Bộ phận in offset';
+            migrated = true;
+          }
+          if (!r.techSpecs) {
+            r.techSpecs = generateRandomTechSpecs();
+            migrated = true;
+          }
+          return r;
+        });
+        if (migrated) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+        }
+        return normalized;
+      } catch {
+        return [];
+      }
+    }
+
+    function saveReports(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      updateHistoryCount();
+    }
+
+    function getCurrentHHMM() {
+      const now = new Date();
+      return String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    }
+
+    function calculateDuration(start, end) {
+      if (!start || !end) return 'Chưa chọn đủ giờ';
+      const [sh, sm] = start.split(':').map(Number);
+      const [eh, em] = end.split(':').map(Number);
+      let diff = (eh * 60 + em) - (sh * 60 + sm);
+      if (diff < 0) diff += 24 * 60;
+      if (diff === 0) return '0 phút';
+      const hrs = Math.floor(diff / 60);
+      const mins = diff % 60;
+      return hrs > 0 ? `${hrs} giờ ${mins} phút` : `${mins} phút`;
+    }
+
+    function updateDateCounterUI() {
+      const orderDateStr = document.getElementById('orderDate').value;
+      const deliveryDateStr = document.getElementById('deliveryDate').value;
+      const metrics = getDateMetrics(orderDateStr, deliveryDateStr);
+      const box = document.getElementById('dateCounterBox');
+      box.innerHTML = `
+        <span class="counter-pill info">${metrics.elapsedLabel}</span>
+        <span class="counter-pill ${metrics.deliveryTone}">${metrics.deliveryLabel}</span>
+      `;
+    }
+
+    function applyRandomDates(notify = false) {
+      const { orderDate, deliveryDate } = generateRandomOrderDates();
+      document.getElementById('orderDate').value = orderDate;
+      document.getElementById('deliveryDate').value = deliveryDate;
+      updateDateCounterUI();
+      if (notify) {
+        showToast(`Ngày đặt ${formatVNDate(orderDate)} • Giao ${formatVNDate(deliveryDate)}`);
+      }
+    }
+
+    function hasIssueRequiringNote() {
+      const statusIssue = state.orderStatus === 'Lỗi kỹ thuật' || state.orderStatus === 'Tạm dừng';
+      const checkIssue = Object.values(state.checks).includes('Lỗi');
+      return statusIssue || checkIssue;
+    }
+
+    function syncNoteRequirementUI() {
+      const mark = document.getElementById('noteReqMark');
+      if (mark) {
+        mark.style.display = hasIssueRequiringNote() ? 'inline' : 'none';
+      }
+    }
+
+    // Tính tổng (SUM) số lượng theo Đơn hàng / Sản phẩm / Khách hàng / Vị trí / Người báo cáo / Đơn vị
+    function summarizeReports(reports) {
+      const byUnit = {};
+      const byGroup = {};
+
+      reports.forEach(r => {
+        const qty = parseFloat(r.quantity) || 0;
+        const unit = r.unit || 'Đơn vị';
+        const operator = r.operator || 'Chưa rõ';
+        const orderCode = r.orderCode || 'Chưa rõ';
+        const productCode = r.productCode || 'Chưa rõ';
+        const customer = r.customer || 'Chưa rõ';
+        const location = r.location || 'Chưa rõ';
+
+        byUnit[unit] = (byUnit[unit] || 0) + qty;
+
+        const key = `${orderCode}|||${productCode}|||${customer}|||${location}|||${operator}|||${unit}`;
+        if (!byGroup[key]) {
+          byGroup[key] = { orderCode, productCode, customer, location, operator, unit, totalQty: 0, count: 0 };
+        }
+        byGroup[key].totalQty += qty;
+        byGroup[key].count += 1;
+      });
+
+      const unitTotals = Object.entries(byUnit).map(([unit, total]) => ({ unit, total }));
+      const groupRows = Object.values(byGroup).sort((a, b) =>
+        a.orderCode.localeCompare(b.orderCode) ||
+        a.productCode.localeCompare(b.productCode) ||
+        a.operator.localeCompare(b.operator)
+      );
+
+      return { unitTotals, groupRows };
+    }
+
+    function formatNumber(n) {
+      return Number(n || 0).toLocaleString('vi-VN');
+    }
+
+    // Searchable Drop-Down List Factory
+    function setupSearchableDropdown({ wrapId, inputId, dropdownId, clearBtnId, toggleBtnId, getItems, itemLabel, onSelectItem }) {
+      const wrap = document.getElementById(wrapId);
+      const input = document.getElementById(inputId);
+      const dropdown = document.getElementById(dropdownId);
+      const clearBtn = document.getElementById(clearBtnId);
+      const toggleBtn = document.getElementById(toggleBtnId);
+
+      function syncClearBtn() {
+        clearBtn.classList.toggle('visible', input.value.trim().length > 0);
+      }
+
+      function normalizeItems() {
+        return getItems().map(item =>
+          typeof item === 'string' ? { value: item, hint: '', linkedValue: '', customer: '' } : item
+        );
+      }
+
+      function renderOptions(filterText = '') {
+        const allItems = normalizeItems();
+        const q = filterText.trim().toLowerCase();
+        const matches = q
+          ? allItems.filter(it =>
+              it.value.toLowerCase().includes(q) ||
+              (it.hint && it.hint.toLowerCase().includes(q)) ||
+              (it.customer && it.customer.toLowerCase().includes(q))
+            )
+          : allItems;
+
+        const exactExists = allItems.some(it => it.value.toLowerCase() === q);
+        let html = `<div class="dropdown-meta">Hiển thị ${matches.length} / ${allItems.length} ${itemLabel}</div>`;
+
+        html += matches.map(it => {
+          const isSelected = it.value === input.value.trim();
+          return `
+            <div class="dropdown-item ${isSelected ? 'selected' : ''}"
+                 data-pick="${it.value.replace(/"/g, '"')}"
+                 data-linked="${(it.linkedValue || '').replace(/"/g, '"')}"
+                 data-cust="${(it.customer || '').replace(/"/g, '"')}">
+              <div class="dropdown-item-main">
+                <strong>${it.value}</strong>
+                ${it.hint ? `<span class="dropdown-hint">${it.hint}</span>` : ''}
+              </div>
+              <span class="dropdown-sub">${isSelected ? 'Đang chọn' : 'Chọn'}</span>
+            </div>
+          `;
+        }).join('');
+
+        if (q && !exactExists) {
+          html += `
+            <div class="dropdown-add-new" data-pick="${filterText.trim().replace(/"/g, '"')}" data-linked="" data-cust="">
+              <span>+ Sử dụng giá trị mới: "${filterText.trim()}"</span>
+              <span>Chọn</span>
+            </div>
+          `;
+        }
+
+        dropdown.innerHTML = html;
+      }
+
+      function openList(showAll = false) {
+        document.querySelectorAll('.combo-wrap.open').forEach(el => {
+          if (el !== wrap) el.classList.remove('open');
+        });
+        renderOptions(showAll ? '' : input.value);
+        wrap.classList.add('open');
+      }
+
+      function closeList() {
+        wrap.classList.remove('open');
+      }
+
+      input.addEventListener('focus', () => openList(true));
+      input.addEventListener('input', () => {
+        syncClearBtn();
+        openList(false);
+      });
+
+      toggleBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        if (wrap.classList.contains('open')) {
+          closeList();
+        } else {
+          input.focus();
+          openList(true);
+        }
+      });
+
+      clearBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        input.value = '';
+        syncClearBtn();
+        input.focus();
+        openList(true);
+      });
+
+      dropdown.addEventListener('click', e => {
+        const target = e.target.closest('[data-pick]');
+        if (!target) return;
+        input.value = target.dataset.pick;
+        syncClearBtn();
+        closeList();
+        if (typeof onSelectItem === 'function') {
+          onSelectItem(target.dataset.pick, target.dataset.linked, target.dataset.cust);
+        }
+      });
+
+      return { syncClearBtn, closeList };
+    }
+
+    // Render Checklist
+    function renderChecklist() {
+      const container = document.getElementById('checklistContainer');
+      container.innerHTML = CHECKLIST_ITEMS.map(item => {
+        const current = state.checks[item.id] || 'Đạt';
+        return `
+          <div class="check-row" data-check-id="${item.id}">
+            <div>
+              <div class="check-info-title">${item.title}</div>
+              <div class="check-info-sub">${item.desc}</div>
+            </div>
+            <div class="tri-group">
+              ${['Đạt', 'Lỗi', 'K.dùng'].map(opt => `
+                <button type="button" class="tri-btn ${current === opt ? 'active' : ''}" data-state="${opt}">${opt}</button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+      syncNoteRequirementUI();
+    }
+
+    // Sync UI chips & Customer buttons
+    function syncSelectionUI() {
+      document.querySelectorAll('#customerGroup .cust-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.cust === state.customer);
+      });
+      document.querySelectorAll('#locationChips .chip').forEach(btn => {
+        btn.classList.toggle('active', state.locations.includes(btn.dataset.loc));
+      });
+      document.querySelectorAll('#materialChips .chip').forEach(btn => {
+        btn.classList.toggle('active', state.materials.includes(btn.dataset.mat));
+      });
+      document.querySelectorAll('#machineGrid .machine-btn').forEach(btn => {
+        btn.classList.toggle('active', state.machines.includes(btn.dataset.machine));
+      });
+      document.querySelectorAll('#statusGrid .status-opt').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.val === state.orderStatus);
+      });
+      document.querySelectorAll('#shiftGroup .chip').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.shift === state.shift);
+      });
+      syncNoteRequirementUI();
+    }
+
+    // Build Report Object (không lưu mô tả chi tiết đơn hàng vào bản ghi báo cáo)
+    function collectFormData() {
+      const orderCode = document.getElementById('orderCode').value.trim();
+      const productCode = document.getElementById('productCode').value.trim();
+      const orderDate = document.getElementById('orderDate').value;
+      const deliveryDate = document.getElementById('deliveryDate').value;
+      const customLoc = document.getElementById('customLocation').value.trim();
+      const operator = document.getElementById('operatorInput').value.trim();
+      const quantity = document.getElementById('quantityInput').value.trim();
+      const unit = document.getElementById('unitSelect').value;
+      const startTime = document.getElementById('startTime').value;
+      const endTime = document.getElementById('endTime').value;
+      const duration = calculateDuration(startTime, endTime);
+      const customMat = document.getElementById('customMaterial').value.trim();
+      const materialQty = document.getElementById('materialQty').value.trim();
+      const notes = document.getElementById('notesInput').value.trim();
+
+      const techSpecs = {
+        speed: document.getElementById('specSpeed').value.trim() || 'Tiêu chuẩn',
+        temp: document.getElementById('specTemp').value.trim() || 'Tiêu chuẩn',
+        pressure: document.getElementById('specPressure').value.trim() || 'Tiêu chuẩn',
+        resolution: document.getElementById('specResolution').value.trim() || 'Tiêu chuẩn'
+      };
+
+      const allLocations = [...state.locations];
+      if (customLoc) allLocations.push(customLoc);
+
+      const allMaterials = [...state.materials];
+      if (customMat) allMaterials.push(customMat);
+
+      return {
+        reportId: generateReportId(),
+        createdAt: new Date().toLocaleString('vi-VN'),
+        orderCode,
+        productCode,
+        customer: state.customer || pickRandomCustomer(),
+        orderDate,
+        deliveryDate,
+        location: allLocations.length ? allLocations.join(', ') : '',
+        operator,
+        orderStatus: state.orderStatus,
+        quantity: quantity || '0',
+        unit,
+        shift: state.shift,
+        startTime: startTime || '--:--',
+        endTime: endTime || '--:--',
+        duration,
+        materials: allMaterials.length ? allMaterials.join(', ') : 'Không ghi nhận',
+        materialQty: materialQty || 'Không ghi nhận',
+        machines: state.machines.length ? state.machines.join(', ') : 'Chưa chọn máy',
+        techSpecs,
+        checks: { ...state.checks },
+        notes: notes || 'Không có'
+      };
+    }
+
+    function formatReportText(r) {
+      const m = getDateMetrics(r.orderDate, r.deliveryDate);
+      const ts = r.techSpecs || {};
+      return [
+        `BÁO CÁO ĐƠN HÀNG SẢN XUẤT`,
+        `• ID Báo cáo: ${r.reportId}`,
+        `• Khách hàng: ${r.customer || 'Chưa rõ'}`,
+        `• Đơn hàng: ${r.orderCode || '(Chưa nhập)'}`,
+        `• Sản phẩm: ${r.productCode || '(Chưa nhập)'}`,
+        `• Vị trí / Bộ phận: ${r.location || '(Chưa chọn)'}`,
+        `• Ngày đặt / Giao: ${formatVNDate(r.orderDate)} → ${formatVNDate(r.deliveryDate)} (${m.elapsedLabel} | ${m.deliveryLabel})`,
+        `• Trạng thái: ${r.orderStatus}`,
+        `• Người báo cáo: ${r.operator || '(Chưa nhập)'}`,
+        `• Sản lượng hoàn thành: ${formatNumber(r.quantity)} ${r.unit}`,
+        `• Ca làm việc: ${r.shift} | Thời gian: ${r.startTime} - ${r.endTime} (${r.duration})`,
+        `• Vật tư: ${r.materials} | Tiêu hao: ${r.materialQty}`,
+        `• Máy vận hành: ${r.machines}`,
+        `• Thông số kỹ thuật: Tốc độ ${ts.speed || '—'} | Nhiệt độ ${ts.temp || '—'} | Áp lực ${ts.pressure || '—'} | Tram/DPI ${ts.resolution || '—'}`,
+        `• Checklist kỹ thuật: Tốc độ (${r.checks.speed}), Nhiệt độ (${r.checks.temp}), Vật tư (${r.checks.material}), Chất lượng (${r.checks.quality})`,
+        `• Ghi chú: ${r.notes}`,
+        `• Xác nhận quy định: Đã tuân thủ quy tắc báo cáo xưởng`,
+        `• Thời điểm lưu: ${r.createdAt}`
+      ].join('\n');
+    }
+
+    // Badges cho file HTML xuất ra
+    function renderCustomerBadgeHtml(cust) {
+      const styles = {
+        'Puma': 'background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe;',
+        'Nike': 'background:#f1f5f9;color:#0f172a;border-color:#cbd5e1;',
+        'M&S': 'background:#ecfdf5;color:#047857;border-color:#a7f3d0;'
+      };
+      const st = styles[cust] || 'background:#f8fafc;color:#334155;border-color:#e2e8f0;';
+      return `<span class="cust-pill" style="${st}">${cust || '—'}</span>`;
+    }
+
+    function renderLocationTagsHtml(locStr) {
+      const list = (locStr || '').split(',').map(s => s.trim()).filter(Boolean);
+      if (!list.length) return '<span class="muted">—</span>';
+      return `<div class="tag-list">${list.map(l => `<span class="loc-tag">${l}</span>`).join('')}</div>`;
+    }
+
+    function renderDeliveryCounterBadgeHtml(orderDate, deliveryDate) {
+      const m = getDateMetrics(orderDate, deliveryDate);
+      const toneMap = {
+        ok: 'background:#ecfdf5;color:#047857;border-color:#a7f3d0;',
+        warn: 'background:#fffbeb;color:#b45309;border-color:#fde68a;',
+        late: 'background:#fef2f2;color:#b91c1c;border-color:#fecaca;',
+        info: 'background:#f1f5f9;color:#475569;border-color:#cbd5e1;'
+      };
+      return `
+        <div class="date-block">
+          <div>Đặt: <strong>${formatVNDate(orderDate)}</strong> <span class="muted">(${m.elapsedLabel})</span></div>
+          <div>Giao: <strong>${formatVNDate(deliveryDate)}</strong></div>
+          <span class="due-pill" style="${toneMap[m.deliveryTone]}">${m.deliveryLabel}</span>
+        </div>
+      `;
+    }
+
+    function renderStatusBadgeHtml(status) {
+      const map = {
+        'Hoàn thành': { bg: '#ecfdf5', color: '#047857', border: '#a7f3d0', dot: '#10b981' },
+        'Đang chạy': { bg: '#eff6ff', color: '#1d4ed8', border: '#bfdbfe', dot: '#3b82f6' },
+        'Tạm dừng': { bg: '#fffbeb', color: '#b45309', border: '#fde68a', dot: '#f59e0b' },
+        'Lỗi kỹ thuật': { bg: '#fef2f2', color: '#b91c1c', border: '#fecaca', dot: '#ef4444' }
+      };
+      const st = map[status] || { bg: '#f1f5f9', color: '#334155', border: '#cbd5e1', dot: '#64748b' };
+      return `<span class="badge" style="background:${st.bg};color:${st.color};border-color:${st.border};"><span class="dot" style="background:${st.dot};"></span>${status || 'Chưa rõ'}</span>`;
+    }
+
+    function renderChecklistPillsHtml(checks = {}) {
+      const labels = [
+        { k: 'speed', name: 'Tốc độ' },
+        { k: 'temp', name: 'Nhiệt độ' },
+        { k: 'material', name: 'Vật tư' },
+        { k: 'quality', name: 'Chất lượng' }
+      ];
+      return `<div class="chk-grid">${labels.map(item => {
+        const val = checks[item.k] || 'Đạt';
+        const cls = val === 'Đạt' ? 'chk-ok' : (val === 'Lỗi' ? 'chk-err' : 'chk-na');
+        return `<span class="chk-pill ${cls}">${item.name}: <strong>${val}</strong></span>`;
+      }).join('')}</div>`;
+    }
+
+    // Xuất HTML giao diện Dashboard gọn gàng (không kèm mô tả chi tiết đơn hàng vào Bảng 2)
+    function generateExportHtml(reports) {
+      const { unitTotals, groupRows } = summarizeReports(reports);
+      const todayVN = formatVNDate(toISODate(getTodayDateOnly()));
+
+      const kpiCardsHtml = unitTotals.length
+        ? unitTotals.map(u => `
+            <div class="kpi-card">
+              <div class="kpi-label">Tổng sản lượng (${u.unit})</div>
+              <div class="kpi-val">${formatNumber(u.total)} <span class="kpi-unit">${u.unit}</span></div>
+            </div>
+          `).join('')
+        : `<div class="kpi-card"><div class="kpi-label">Tổng sản lượng</div><div class="kpi-val">0</div></div>`;
+
+      const sumRowsHtml = groupRows.map(g => `
+        <tr>
+          <td class="nowrap"><strong>${g.orderCode}</strong></td>
+          <td class="nowrap"><span class="code-tag">${g.productCode}</span></td>
+          <td class="nowrap">${renderCustomerBadgeHtml(g.customer)}</td>
+          <td>${renderLocationTagsHtml(g.location)}</td>
+          <td>${g.operator}</td>
+          <td class="num-col">${g.count}</td>
+          <td class="num-col"><strong>${formatNumber(g.totalQty)}</strong></td>
+          <td class="nowrap">${g.unit}</td>
+        </tr>
+      `).join('');
+
+      const rows = reports.map(r => {
+        const hasValidTime = r.startTime && r.startTime !== '--:--';
+        const timeText = hasValidTime ? `${r.startTime} – ${r.endTime} (${r.duration})` : 'Chưa ghi nhận giờ';
+        const machineTags = (r.machines || '').split(',').map(m => m.trim()).filter(Boolean)
+          .map(m => `<span class="tag">${m}</span>`).join('');
+        const ts = r.techSpecs || {};
+
+        return `
+          <tr>
+            <td class="nowrap">
+              <div class="id-main">${r.reportId}</div>
+              <div class="sub-text">${r.createdAt}</div>
+            </td>
+            <td class="nowrap"><strong>${r.orderCode}</strong></td>
+            <td class="nowrap">${r.productCode ? `<span class="code-tag">${r.productCode}</span>` : '<span class="muted">—</span>'}</td>
+            <td class="nowrap">${renderCustomerBadgeHtml(r.customer)}</td>
+            <td>${renderLocationTagsHtml(r.location)}</td>
+            <td class="nowrap">${renderDeliveryCounterBadgeHtml(r.orderDate, r.deliveryDate)}</td>
+            <td>${r.operator}</td>
+            <td class="nowrap">${renderStatusBadgeHtml(r.orderStatus)}</td>
+            <td class="num-col"><strong>${formatNumber(r.quantity)}</strong></td>
+            <td class="nowrap">${r.unit}</td>
+            <td>
+              <div class="fw-600">${r.shift}</div>
+              <div class="sub-text">${timeText}</div>
+            </td>
+            <td class="mat-cell">
+              <div>${r.materials}</div>
+              <div class="sub-text">Hao phí: ${r.materialQty}</div>
+            </td>
+            <td class="spec-cell">
+              <div class="tag-list" style="margin-bottom:4px;">${machineTags}</div>
+              <div class="sub-text">Tốc độ: <strong>${ts.speed || '—'}</strong></div>
+              <div class="sub-text">Nhiệt độ: <strong>${ts.temp || '—'}</strong></div>
+              <div class="sub-text">Áp lực: <strong>${ts.pressure || '—'}</strong> • ${ts.resolution || '—'}</div>
+            </td>
+            <td>${renderChecklistPillsHtml(r.checks)}</td>
+            <td class="note-cell">${r.notes}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const rulesHtml = REPORT_RULES.map(rule => `<li>${rule}</li>`).join('');
+
+      return `<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Báo Cáo Sản Xuất - Do Nguyen 20261212-3443</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 18px 20px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f1f5f9;
+    color: #0f172a;
+    font-size: 12.5px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    width: 100%;
+    max-width: 2160px;
+    margin: 0 auto;
+  }
+  .report-header {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .logo-box {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #2563eb;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  h1 {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 2px;
+    color: #0f172a;
+  }
+  .subtitle {
+    margin: 0;
+    font-size: 12px;
+    color: #64748b;
+  }
+  .btn-print {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-print:hover { background: #f8fafc; }
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .kpi-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #2563eb;
+    border-radius: 12px;
+    padding: 14px 18px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  .kpi-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+    margin-bottom: 4px;
+  }
+  .kpi-val {
+    font-size: 21px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .kpi-unit {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #2563eb;
+  }
+
+  .section-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  .section-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 12px;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-num {
+    width: 21px;
+    height: 21px;
+    border-radius: 6px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 11.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+  }
+  th {
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    padding: 9px 10px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+  }
+  td {
+    padding: 9px 10px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: top;
+    color: #1e293b;
+  }
+  tbody tr:nth-child(even) { background: #fcfcfd; }
+  tbody tr:hover { background: #f8fafc; }
+  tbody tr:last-child td { border-bottom: none; }
+
+  .nowrap { white-space: nowrap; }
+  .num-col { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .fw-600 { font-weight: 600; }
+  .id-main { font-weight: 700; color: #0f172a; font-size: 12px; }
+  .sub-text { font-size: 11px; color: #64748b; margin-top: 2px; }
+  .muted { color: #64748b; font-size: 11px; }
+  .mat-cell { min-width: 130px; max-width: 170px; }
+  .spec-cell { min-width: 195px; max-width: 240px; }
+  .note-cell { min-width: 160px; max-width: 240px; }
+
+  .date-block {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 11.5px;
+  }
+  .due-pill {
+    display: inline-block;
+    width: fit-content;
+    padding: 1px 7px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .code-tag {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    font-weight: 600;
+    font-size: 11.5px;
+    color: #0f172a;
+  }
+  .cust-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    font-weight: 700;
+    font-size: 11.5px;
+  }
+  .loc-tag {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    width: fit-content;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+  .tag-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .tag {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: #eff6ff;
+    color: #1e40af;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+    width: fit-content;
+  }
+  .chk-grid {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 3px;
+  }
+  .chk-pill {
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .chk-ok { background: #ecfdf5; color: #065f46; }
+  .chk-err { background: #fef2f2; color: #991b1b; }
+  .chk-na { background: #f1f5f9; color: #475569; }
+
+  .rules-footer-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #2563eb;
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 12px;
+    color: #334155;
+  }
+  .rules-footer-card ol {
+    margin: 6px 0 0;
+    padding-left: 18px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 4px 24px;
+  }
+
+  @media print {
+    @page { size: landscape; margin: 8mm; }
+    body { background: #ffffff; padding: 0; font-size: 10.5px; }
+    .btn-print { display: none; }
+    .section-card, .report-header, .kpi-card, .rules-footer-card { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="report-header">
+      <div class="header-left">
+        <div class="logo-box">BC</div>
+        <div>
+          <h1>Báo Cáo Đơn Hàng Sản Xuất</h1>
+          <p class="subtitle">© 2026 Do Nguyen 20261212-3443 • Mốc đối chiếu: <strong>${todayVN}</strong> • Xuất lúc ${new Date().toLocaleString('vi-VN')}</p>
+        </div>
+      </div>
+      <button type="button" class="btn-print" onclick="window.print()">In / Lưu PDF</button>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-label">Tổng số lượt báo cáo</div>
+        <div class="kpi-val">${reports.length} <span class="kpi-unit">bản ghi</span></div>
+      </div>
+      ${kpiCardsHtml}
+    </div>
+
+    <div class="section-card">
+      <h2 class="section-title"><span class="section-num">1</span> Tổng hợp sản lượng (SUM) theo Đơn hàng, Sản phẩm, Khách hàng, Vị trí & Người báo cáo</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Đơn hàng</th>
+              <th>Sản phẩm</th>
+              <th>Khách hàng</th>
+              <th>Vị trí</th>
+              <th>Người báo cáo</th>
+              <th class="num-col">Số lượt</th>
+              <th class="num-col">Tổng số lượng</th>
+              <th>Đơn vị</th>
+            </tr>
+          </thead>
+          <tbody>${sumRowsHtml}</tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <h2 class="section-title"><span class="section-num">2</span> Chi tiết từng báo cáo (${reports.length} bản ghi)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID Báo cáo</th>
+              <th>Đơn hàng</th>
+              <th>Sản phẩm</th>
+              <th>Khách hàng</th>
+              <th>Vị trí</th>
+              <th>Ngày đặt & Giao (Đếm ngày)</th>
+              <th>Người báo cáo</th>
+              <th>Trạng thái</th>
+              <th class="num-col">Số lượng</th>
+              <th>Đơn vị</th>
+              <th>Ca & Thời gian</th>
+              <th>Vật tư</th>
+              <th>Máy móc & Thông số kỹ thuật</th>
+              <th>Checklist</th>
+              <th>Ghi chú</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="rules-footer-card">
+      <strong>Quy định & Quy tắc áp dụng cho báo cáo sản xuất:</strong>
+      <ol>${rulesHtml}</ol>
+    </div>
+  </div>
+</body>
+</html>`;
+    }
+
+    function downloadHtmlFile(filename, content) {
+      const blob = new Blob([content], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // History Drawer Rendering
+    function updateHistoryCount() {
+      const total = getReports().length;
+      document.getElementById('historyCountBadge').textContent = total;
+      document.getElementById('drawerCount').textContent = total;
+    }
+
+    function getStatusDotClass(status) {
+      if (status === 'Hoàn thành') return 'done';
+      if (status === 'Đang chạy') return 'run';
+      if (status === 'Tạm dừng') return 'pause';
+      if (status === 'Lỗi kỹ thuật') return 'err';
+      return '';
+    }
+
+    function renderHistory() {
+      const listEl = document.getElementById('historyList');
+      const reports = getReports();
+      const q = state.searchQuery.toLowerCase();
+
+      const filtered = reports.filter(r => {
+        const matchStatus = state.filterStatus === 'Tất cả' || r.orderStatus === state.filterStatus;
+        const matchQuery = !q || [r.reportId, r.orderCode, r.productCode, r.customer, r.location, r.operator, r.machines, r.materials, r.notes]
+          .some(v => (v || '').toLowerCase().includes(q));
+        return matchStatus && matchQuery;
+      });
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div style="text-align:center;color:var(--text-muted);padding:32px 12px;">Chưa có báo cáo nào phù hợp.</div>`;
+        return;
+      }
+
+      const { unitTotals, groupRows } = summarizeReports(filtered);
+      const totalText = unitTotals.map(u => `${formatNumber(u.total)} ${u.unit}`).join(' • ');
+
+      const sumPanelHtml = `
+        <div class="sum-panel">
+          <div class="sum-panel-header">
+            <span class="sum-panel-title">Tổng hợp sản lượng (SUM)</span>
+            <span style="font-size:12px;color:var(--text-muted);">${filtered.length} báo cáo</span>
+          </div>
+          <div class="sum-total-line">Tổng cộng: ${totalText}</div>
+          <div class="sum-table-wrap">
+            <table class="sum-table">
+              <thead>
+                <tr>
+                  <th>Đơn hàng</th>
+                  <th>Sản phẩm</th>
+                  <th>Khách hàng</th>
+                  <th>Vị trí</th>
+                  <th>Người báo cáo</th>
+                  <th style="text-align:right;">Tổng SL</th>
+                  <th>Đơn vị</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${groupRows.map(g => `
+                  <tr>
+                    <td><strong>${g.orderCode}</strong></td>
+                    <td><strong>${g.productCode}</strong></td>
+                    <td><strong>${g.customer}</strong></td>
+                    <td>${g.location}</td>
+                    <td>${g.operator}</td>
+                    <td style="text-align:right;"><strong>${formatNumber(g.totalQty)}</strong></td>
+                    <td>${g.unit}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      const itemsHtml = filtered.map(r => {
+        const m = getDateMetrics(r.orderDate, r.deliveryDate);
+        const ts = r.techSpecs || {};
+        return `
+          <div class="history-item">
+            <div class="history-item-top">
+              <span class="history-order">${r.orderCode}</span>
+              <span class="status-dot-label">
+                <span class="dot ${getStatusDotClass(r.orderStatus)}"></span>
+                ${r.orderStatus}
+              </span>
+            </div>
+            <div class="history-report-id">ID: ${r.reportId} • SP: <strong style="color:var(--text)">${r.productCode || 'Chưa rõ'}</strong> • KH: <strong style="color:var(--text)">${r.customer || 'Chưa rõ'}</strong></div>
+            <div class="history-meta">
+              <div><strong>${formatNumber(r.quantity)} ${r.unit}</strong> • Vị trí: <strong>${r.location || 'Chưa rõ'}</strong> • ${r.operator}</div>
+              <div>Thông số: Tốc độ ${ts.speed || '—'} • Nhiệt độ ${ts.temp || '—'} • Áp lực ${ts.pressure || '—'}</div>
+              <div>Đặt: <strong>${formatVNDate(r.orderDate)}</strong> (${m.elapsedLabel}) • Giao: <strong>${formatVNDate(r.deliveryDate)}</strong> (<strong>${m.deliveryLabel}</strong>)</div>
+              <div>${r.shift} • ${r.startTime} - ${r.endTime} (${r.duration}) • Máy: ${r.machines}</div>
+              <div>Ghi chú: ${r.notes}</div>
+              <div style="font-size:12px;margin-top:4px;">Lưu lúc: ${r.createdAt}</div>
+            </div>
+            <div class="history-actions">
+              <button type="button" class="btn-xs" data-act="copy" data-id="${r.reportId}">Sao chép</button>
+              <button type="button" class="btn-xs" data-act="download" data-id="${r.reportId}">Tải HTML</button>
+              <button type="button" class="btn-xs danger" data-act="delete" data-id="${r.reportId}">Xóa</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      listEl.innerHTML = sumPanelHtml + itemsHtml;
+    }
+
+    // Event Listeners
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('headerTodayText').textContent = formatVNDate(toISODate(getTodayDateOnly()));
+      applyRandomOrderDetails(false);
+      applyRandomDates(false);
+      applyRandomTechSpecs(false);
+      applyRandomNote(false);
+      renderChecklist();
+      syncSelectionUI();
+      updateHistoryCount();
+      renderHistory();
+
+      let orderComboCtrl = null;
+      let productComboCtrl = null;
+
+      // Live sync khi sửa mô tả chi tiết đơn hàng
+      ['poNumber', 'orderTargetQty', 'paperSize', 'printSpec'].forEach(id => {
+        document.getElementById(id).addEventListener('input', renderOrderDetailPreview);
+      });
+
+      document.getElementById('toggleEditDetailBtn').addEventListener('click', () => {
+        const box = document.getElementById('orderDetailEditBox');
+        const isOpen = box.classList.toggle('open');
+        document.getElementById('toggleEditDetailBtn').textContent = isOpen ? 'Xong' : 'Sửa mô tả';
+      });
+
+      // Random detail / tech specs / note buttons
+      document.getElementById('randomOrderDetailBtn').addEventListener('click', () => applyRandomOrderDetails(true));
+      document.getElementById('randomTechSpecsBtn').addEventListener('click', () => applyRandomTechSpecs(true));
+      document.getElementById('randomNoteBtn').addEventListener('click', () => applyRandomNote(true));
+      document.getElementById('clearNoteBtn').addEventListener('click', () => {
+        document.getElementById('notesInput').value = '';
+        document.getElementById('notesInput').focus();
+      });
+
+      document.getElementById('randomAllOrderInfoBtn').addEventListener('click', () => {
+        const picked = pickRandomFrom(PRODUCT_ORDER_CATALOG);
+        document.getElementById('orderCode').value = picked.orderCode;
+        document.getElementById('productCode').value = picked.productCode;
+        if (orderComboCtrl) orderComboCtrl.syncClearBtn();
+        if (productComboCtrl) productComboCtrl.syncClearBtn();
+        state.customer = picked.customer;
+        syncSelectionUI();
+        applyRandomOrderDetails(false);
+        applyRandomDates(false);
+        applyRandomTechSpecs(false);
+        applyRandomNote(false);
+        showToast(`Đã chọn ngẫu nhiên đơn ${picked.orderCode} (${picked.productCode})`);
+      });
+
+      // Rules Modal Controls
+      const openRulesModal = () => document.getElementById('rulesModal').classList.add('open');
+      const closeRulesModal = () => document.getElementById('rulesModal').classList.remove('open');
+
+      document.getElementById('openRulesBtn').addEventListener('click', openRulesModal);
+      document.getElementById('closeRulesModalBtn').addEventListener('click', closeRulesModal);
+      document.getElementById('acceptRulesModalBtn').addEventListener('click', () => {
+        document.getElementById('ruleConfirmCheck').checked = true;
+        closeRulesModal();
+      });
+
+      // Ngày đặt & Ngày giao events
+      document.getElementById('orderDate').addEventListener('change', updateDateCounterUI);
+      document.getElementById('deliveryDate').addEventListener('change', updateDateCounterUI);
+      document.getElementById('randomDatesBtn').addEventListener('click', () => applyRandomDates(true));
+
+      // Customer buttons + Random button
+      document.getElementById('customerGroup').addEventListener('click', e => {
+        const btn = e.target.closest('.cust-btn');
+        if (!btn) return;
+        state.customer = btn.dataset.cust;
+        syncSelectionUI();
+      });
+
+      document.getElementById('randomCustBtn').addEventListener('click', () => {
+        state.customer = pickRandomCustomer(state.customer);
+        syncSelectionUI();
+        showToast(`Đã chọn ngẫu nhiên khách hàng: ${state.customer}`);
+      });
+
+      // Vị trí / Bộ phận multi-select
+      document.getElementById('locationChips').addEventListener('click', e => {
+        const btn = e.target.closest('[data-loc]');
+        if (!btn) return;
+        const val = btn.dataset.loc;
+        if (state.locations.includes(val)) {
+          state.locations = state.locations.filter(l => l !== val);
+        } else {
+          state.locations.push(val);
+        }
+        syncSelectionUI();
+      });
+
+      // 1. Searchable Drop-Down List cho Mã đơn hàng
+      orderComboCtrl = setupSearchableDropdown({
+        wrapId: 'orderCombo',
+        inputId: 'orderCode',
+        dropdownId: 'orderDropdown',
+        clearBtnId: 'clearOrderBtn',
+        toggleBtnId: 'toggleOrderBtn',
+        itemLabel: 'đơn hàng',
+        getItems: () => {
+          const map = new Map();
+          PRODUCT_ORDER_CATALOG.forEach(item => {
+            map.set(item.orderCode, {
+              value: item.orderCode,
+              hint: `SP: ${item.productCode} • KH: ${item.customer}`,
+              linkedValue: item.productCode,
+              customer: item.customer
+            });
+          });
+          EXTRA_ORDERS.forEach(code => {
+            if (!map.has(code)) {
+              map.set(code, { value: code, hint: '', linkedValue: '', customer: '' });
+            }
+          });
+          getReports().forEach(r => {
+            if (r.orderCode && !map.has(r.orderCode)) {
+              map.set(r.orderCode, {
+                value: r.orderCode,
+                hint: r.productCode ? `SP: ${r.productCode}` : '',
+                linkedValue: r.productCode || '',
+                customer: r.customer || ''
+              });
+            }
+          });
+          return Array.from(map.values());
+        },
+        onSelectItem: (_pickedOrder, linkedProduct, cust) => {
+          if (linkedProduct) {
+            document.getElementById('productCode').value = linkedProduct;
+            if (productComboCtrl) productComboCtrl.syncClearBtn();
+          }
+          state.customer = cust || pickRandomCustomer();
+          syncSelectionUI();
+          applyRandomOrderDetails(false);
+          applyRandomDates(false);
+        }
+      });
+
+      // 2. Searchable Drop-Down List cho Sản phẩm
+      productComboCtrl = setupSearchableDropdown({
+        wrapId: 'productCombo',
+        inputId: 'productCode',
+        dropdownId: 'productDropdown',
+        clearBtnId: 'clearProductBtn',
+        toggleBtnId: 'toggleProductBtn',
+        itemLabel: 'sản phẩm',
+        getItems: () => {
+          const map = new Map();
+          PRODUCT_ORDER_CATALOG.forEach(item => {
+            map.set(item.productCode, {
+              value: item.productCode,
+              hint: `Đơn: ${item.orderCode} • KH: ${item.customer}`,
+              linkedValue: item.orderCode,
+              customer: item.customer
+            });
+          });
+          getReports().forEach(r => {
+            if (r.productCode && !map.has(r.productCode)) {
+              map.set(r.productCode, {
+                value: r.productCode,
+                hint: r.orderCode ? `Đơn: ${r.orderCode}` : '',
+                linkedValue: r.orderCode || '',
+                customer: r.customer || ''
+              });
+            }
+          });
+          return Array.from(map.values());
+        },
+        onSelectItem: (_pickedProduct, linkedOrder, cust) => {
+          if (linkedOrder) {
+            document.getElementById('orderCode').value = linkedOrder;
+            if (orderComboCtrl) orderComboCtrl.syncClearBtn();
+          }
+          state.customer = cust || pickRandomCustomer();
+          syncSelectionUI();
+          applyRandomOrderDetails(false);
+          applyRandomDates(false);
+        }
+      });
+
+      // 3. Searchable Drop-Down List cho Người vận hành / Báo cáo
+      const operatorComboCtrl = setupSearchableDropdown({
+        wrapId: 'operatorCombo',
+        inputId: 'operatorInput',
+        dropdownId: 'operatorDropdown',
+        clearBtnId: 'clearOpBtn',
+        toggleBtnId: 'toggleOpBtn',
+        itemLabel: 'nhân viên',
+        getItems: () => {
+          const fromHistory = getReports().map(r => r.operator).filter(Boolean);
+          return Array.from(new Set([...DEFAULT_OPERATORS, ...fromHistory]));
+        }
+      });
+
+      // Đóng dropdown khi bấm ra ngoài
+      document.addEventListener('click', e => {
+        if (!e.target.closest('.combo-wrap')) {
+          orderComboCtrl.closeList();
+          productComboCtrl.closeList();
+          operatorComboCtrl.closeList();
+        }
+      });
+
+      // Status Grid
+      document.getElementById('statusGrid').addEventListener('click', e => {
+        const btn = e.target.closest('[data-val]');
+        if (!btn) return;
+        state.orderStatus = btn.dataset.val;
+        syncSelectionUI();
+      });
+
+      // Quick Quantity Add
+      document.querySelectorAll('[data-add]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const inp = document.getElementById('quantityInput');
+          const cur = parseInt(inp.value || '0', 10);
+          inp.value = cur + parseInt(btn.dataset.add, 10);
+        });
+      });
+
+      // Shift Group
+      document.getElementById('shiftGroup').addEventListener('click', e => {
+        const btn = e.target.closest('[data-shift]');
+        if (!btn) return;
+        state.shift = btn.dataset.shift;
+        syncSelectionUI();
+      });
+
+      // Time & Duration
+      const startTimeEl = document.getElementById('startTime');
+      const endTimeEl = document.getElementById('endTime');
+      const updateDuration = () => {
+        document.getElementById('durationDisplay').textContent = calculateDuration(startTimeEl.value, endTimeEl.value);
+      };
+      startTimeEl.addEventListener('change', updateDuration);
+      endTimeEl.addEventListener('change', updateDuration);
+
+      document.querySelectorAll('.btn-now').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById(btn.dataset.target).value = getCurrentHHMM();
+          updateDuration();
+        });
+      });
+
+      // Materials multi-select
+      document.getElementById('materialChips').addEventListener('click', e => {
+        const btn = e.target.closest('[data-mat]');
+        if (!btn) return;
+        const val = btn.dataset.mat;
+        if (state.materials.includes(val)) {
+          state.materials = state.materials.filter(m => m !== val);
+        } else {
+          state.materials.push(val);
+        }
+        syncSelectionUI();
+      });
+
+      // Machines multi-select
+      document.getElementById('machineGrid').addEventListener('click', e => {
+        const btn = e.target.closest('[data-machine]');
+        if (!btn) return;
+        const val = btn.dataset.machine;
+        if (state.machines.includes(val)) {
+          state.machines = state.machines.filter(m => m !== val);
+        } else {
+          state.machines.push(val);
+        }
+        syncSelectionUI();
+      });
+
+      // Checklist state toggles
+      document.getElementById('checklistContainer').addEventListener('click', e => {
+        const btn = e.target.closest('.tri-btn');
+        if (!btn) return;
+        const row = btn.closest('[data-check-id]');
+        state.checks[row.dataset.checkId] = btn.dataset.state;
+        renderChecklist();
+      });
+
+      document.getElementById('allPassBtn').addEventListener('click', () => {
+        CHECKLIST_ITEMS.forEach(i => state.checks[i.id] = 'Đạt');
+        renderChecklist();
+        showToast('Đã chọn Đạt cho tất cả hạng mục');
+      });
+
+      // Preview & Save
+      function openPreviewModal(report) {
+        lastPreviewReport = report;
+        document.getElementById('summaryOutput').value = formatReportText(report);
+        document.getElementById('previewModal').classList.add('open');
+      }
+
+      document.getElementById('previewBtn').addEventListener('click', () => {
+        openPreviewModal(collectFormData());
+      });
+
+      document.getElementById('saveBtn').addEventListener('click', () => {
+        const report = collectFormData();
+        const rawNotes = document.getElementById('notesInput').value.trim();
+        const isRuleConfirmed = document.getElementById('ruleConfirmCheck').checked;
+
+        if (!report.orderCode) {
+          showToast('Quy tắc 2: Vui lòng chọn hoặc nhập Mã đơn hàng');
+          document.getElementById('orderCode').focus();
+          return;
+        }
+        if (!report.productCode) {
+          showToast('Quy tắc 2: Vui lòng chọn hoặc nhập Sản phẩm');
+          document.getElementById('productCode').focus();
+          return;
+        }
+        if (!report.location) {
+          showToast('Quy tắc 2: Vui lòng chọn Vị trí / Bộ phận thực hiện');
+          document.getElementById('customLocation').focus();
+          return;
+        }
+        if (!report.operator) {
+          showToast('Quy tắc 2: Vui lòng chọn hoặc nhập Người báo cáo');
+          document.getElementById('operatorInput').focus();
+          return;
+        }
+        if (hasIssueRequiringNote() && !rawNotes) {
+          showToast('Quy tắc 4: Bắt buộc ghi rõ nguyên nhân sự cố / lỗi vào Ghi chú');
+          document.getElementById('notesInput').focus();
+          return;
+        }
+        if (!isRuleConfirmed) {
+          showToast('Vui lòng tích xác nhận tuân thủ Quy định làm báo cáo');
+          document.getElementById('ruleConfirmCheck').focus();
+          return;
+        }
+
+        const list = getReports();
+        list.unshift(report);
+        saveReports(list);
+        renderHistory();
+        openPreviewModal(report);
+        showToast(`Đã lưu báo cáo (${report.reportId})`);
+      });
+
+      document.getElementById('copySummaryBtn').addEventListener('click', async () => {
+        const text = document.getElementById('summaryOutput').value;
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('Đã sao chép nội dung báo cáo');
+        } catch {
+          document.getElementById('summaryOutput').select();
+          document.execCommand('copy');
+          showToast('Đã sao chép nội dung báo cáo');
+        }
+      });
+
+      document.getElementById('downloadSingleBtn').addEventListener('click', () => {
+        if (!lastPreviewReport) return;
+        downloadHtmlFile(`BaoCao_${lastPreviewReport.reportId}.html`, generateExportHtml([lastPreviewReport]));
+      });
+
+      document.getElementById('closeModalBtn').addEventListener('click', () => {
+        document.getElementById('previewModal').classList.remove('open');
+      });
+
+      // Reset Form
+      document.getElementById('resetBtn').addEventListener('click', () => {
+        document.getElementById('reportForm').reset();
+        document.getElementById('ruleConfirmCheck').checked = true;
+        orderComboCtrl.syncClearBtn();
+        productComboCtrl.syncClearBtn();
+        operatorComboCtrl.syncClearBtn();
+        state.customer = pickRandomCustomer(state.customer);
+        state.locations = ['Bộ phận in offset'];
+        applyRandomOrderDetails(false);
+        applyRandomDates(false);
+        applyRandomTechSpecs(false);
+        applyRandomNote(false);
+        state.orderStatus = 'Hoàn thành';
+        state.shift = 'Ca 1 (06:00 - 14:00)';
+        state.materials = ['Couche 300'];
+        state.machines = ['EMCE Trendsetter 400 V MCU X'];
+        CHECKLIST_ITEMS.forEach(i => state.checks[i.id] = 'Đạt');
+        document.getElementById('durationDisplay').textContent = 'Chưa chọn đủ giờ';
+        syncSelectionUI();
+        renderChecklist();
+        showToast('Đã làm mới biểu mẫu');
+      });
+
+      // History Drawer Controls
+      const openDrawer = () => {
+        renderHistory();
+        document.getElementById('drawerBackdrop').classList.add('open');
+        document.getElementById('historyDrawer').classList.add('open');
+      };
+      const closeDrawer = () => {
+        document.getElementById('drawerBackdrop').classList.remove('open');
+        document.getElementById('historyDrawer').classList.remove('open');
+      };
+
+      document.getElementById('openHistoryBtn').addEventListener('click', openDrawer);
+      document.getElementById('closeHistoryBtn').addEventListener('click', closeDrawer);
+      document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          orderComboCtrl.closeList();
+          productComboCtrl.closeList();
+          operatorComboCtrl.closeList();
+          closeDrawer();
+          closeRulesModal();
+          document.getElementById('previewModal').classList.remove('open');
+        }
+      });
+
+      document.getElementById('historySearch').addEventListener('input', e => {
+        state.searchQuery = e.target.value;
+        renderHistory();
+      });
+
+      document.getElementById('statusFilterGroup').addEventListener('click', e => {
+        const pill = e.target.closest('[data-filter]');
+        if (!pill) return;
+        state.filterStatus = pill.dataset.filter;
+        document.querySelectorAll('#statusFilterGroup .filter-pill').forEach(p => {
+          p.classList.toggle('active', p === pill);
+        });
+        renderHistory();
+      });
+
+      document.getElementById('historyList').addEventListener('click', async e => {
+        const btn = e.target.closest('[data-act]');
+        if (!btn) return;
+        const id = btn.dataset.id;
+        const reports = getReports();
+        const target = reports.find(r => r.reportId === id);
+        if (!target) return;
+
+        if (btn.dataset.act === 'copy') {
+          await navigator.clipboard.writeText(formatReportText(target));
+          showToast(`Đã sao chép ${target.reportId}`);
+        } else if (btn.dataset.act === 'download') {
+          downloadHtmlFile(`BaoCao_${target.reportId}.html`, generateExportHtml([target]));
+        } else if (btn.dataset.act === 'delete') {
+          const updated = reports.filter(r => r.reportId !== id);
+          saveReports(updated);
+          renderHistory();
+          showToast('Đã xóa bản ghi');
+        }
+      });
+
+      document.getElementById('exportAllHtmlBtn').addEventListener('click', () => {
+        const reports = getReports();
+        if (!reports.length) {
+          showToast('Chưa có dữ liệu lịch sử để xuất');
+          return;
+        }
+        downloadHtmlFile(`TatCa_BaoCao_${new Date().toISOString().slice(0, 10)}.html`, generateExportHtml(reports));
+      });
+    });
+  </script>
+</body>
+</html>
